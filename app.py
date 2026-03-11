@@ -7,11 +7,29 @@ import matplotlib.pyplot as plt
 import seaborn as plt_sns
 import logging
 import time
+import matplotlib.font_manager as fm
+
+# ==========================================
+# ตั้งค่าฟอนต์ภาษาไทยสำหรับ Matplotlib
+# ==========================================
+font_path = "Sarabun-Regular.ttf"  # เปลี่ยนชื่อให้ตรงกับไฟล์ฟอนต์ที่คุณโหลดมาใส่ในโฟลเดอร์
+
+try:
+    # เพิ่มฟอนต์เข้าไปในระบบของ Matplotlib
+    fm.fontManager.addfont(font_path)
+    # ดึงชื่อฟอนต์และตั้งค่าเป็นฟอนต์หลัก
+    font_name = fm.FontProperties(fname=font_path).get_name()
+    plt.rc('font', family=font_name)
+    
+    # แก้ปัญหาสระลอย/เครื่องหมายลบ (ถ้ามี)
+    plt.rcParams['axes.unicode_minus'] = False 
+except Exception as e:
+    st.warning(f"ไม่พบไฟล์ฟอนต์ภาษาไทย กรุณาตรวจสอบไฟล์ {font_path}")
 
 # ==========================================
 # 1. ตั้งค่าหน้าเว็บและ Logging
 # ==========================================
-st.set_page_config(page_title="Flight Price Predictor", page_icon="✈️", layout="wide")
+st.set_page_config(page_title="India Flight Price Predictor", page_icon="✈️", layout="wide")
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(message)s")
 logger = logging.getLogger(__name__)
@@ -37,7 +55,7 @@ except Exception as e:
 # ==========================================
 # 3. ส่วนแสดงผล UI (User Interface)
 # ==========================================
-st.title("✈️ ระบบพยากรณ์ราคาตั๋วเครื่องบิน (Flight Price Predictor)")
+st.title("✈️ ระบบพยากรณ์ราคาตั๋วเครื่องบินใน india (India Flight Price Predictor)")
 st.markdown(f"**โมเดลที่ใช้:** {metadata['model_type']} (ความแม่นยำ $R^2$: {metadata['r2_score']})")
 st.divider()
 
